@@ -1,0 +1,19 @@
+{
+  "name": "emotion-black-market",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "情绪期权定价换物筹码，三方角色共管的以物易物市场。",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "validate": "node -c src/app.js && node -c src/backend.js && node -c src/config.js && node -c src/mockData.js && node -c src/env.js && node -c src/env.example.js"
+  },
+  "keywords": [
+    "market",
+    "barter",
+    "emotion",
+    "prototype"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情绪黑市</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <path d="M8 22c5.1-11 10.8-14.2 19-15.4-1.1 9.4-5.5 16.1-16 18.5" stroke="#fff8e8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 26c5.4-5 9.8-8.7 15-11.2" stroke="#c7903a" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">情绪黑市</h1>
+          <p class="brand-copy">一个把“松弛感、勇气、被理解”做成模拟期权，再用筹码撮合闲置物交换的互动市场。</p>
+        </div>
+      </div>
+      <section class="ledger" aria-label="账户">
+        <div><span>保证金</span><strong id="margin">180</strong></div>
+        <div><span>仓位</span><strong id="positions">0</strong></div>
+        <div><span>换物筹码</span><strong id="swaps">2</strong></div>
+        <div><span>撮合</span><strong id="matched">18</strong></div>
+      </section>
+      <section class="auth-card" aria-label="会员身份">
+        <div class="auth-status">
+          <span class="auth-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l7 4v5c0 4.4-2.8 7.4-7 9-4.2-1.6-7-4.6-7-9V7l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <span class="tiny">会员证</span>
+            <strong class="auth-name" id="authName">未登录</strong>
+          </div>
+        </div>
+        <div class="auth-actions">
+          <button type="button" id="loginOpen">登录</button>
+          <button type="button" id="registerOpen">注册</button>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="portal-poster" aria-label="入口门户海报">
+        <div class="poster-copy">
+          <span class="eyebrow">Black Mood Exchange / Role Portal</span>
+          <h2>选择你的<br>黑市身份</h2>
+          <p>情绪不再只是感受，它会被问卷折算成货币、被 K 线记录成波动，再进入一个以物易物的模拟市场。</p>
+          <div class="poster-actions">
+            <button class="primary" type="button" data-enter-role="buyer">进入买家端</button>
+            <button class="secondary" type="button" data-enter-role="seller">进入卖家端</button>
+            <button class="secondary" type="button" data-enter-role="platform">进入平台端</button>
+          </div>
+        </div>
+        <div class="poster-visual" aria-hidden="true">
+          <div class="orbit-card call-card"><span>CALL</span><strong>松弛</strong><i></i></div>
+          <div class="orbit-card put-card"><span>PUT</span><strong>焦虑</strong><i></i></div>
+          <div class="poster-core">
+            <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+              <path d="M90 18c30 0 54 24 54 54 0 49-54 88-54 88S36 121 36 72c0-30 24-54 54-54Z" fill="#fff8e8" stroke="#12100d" stroke-width="4"/>
+              <path d="M62 82c9 12 18 18 28 18s19-6 28-18" stroke="#18a873" stroke-width="8" stroke-linecap="round"/>
+              <path d="M63 65h.1M117 65h.1" stroke="#12100d" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <nav class="role-switch" aria-label="用户端切换" hidden>
+        <button class="back-portal" type="button" id="backToPortal">返回入口</button>
+        <button class="active" type="button" data-role-switch="buyer">买家端</button>
+        <button type="button" data-role-switch="seller">卖家端</button>
+        <button type="button" data-role-switch="platform">平台端</button>
+      </nav>
+
+      <section class="hero role-panel" data-role-panel="buyer" aria-label="买家端情绪交易">
+        <article class="story-panel">
+          <div>
+            <div class="edition">
+              <span>Buyer Desk / Mood Derivatives</span>
+              <span>问卷生成个人行情</span>
+            </div>
+            <h2 class="hero-title">把情绪<br>做成盘口</h2>
+            <p class="lead"><span class="drop">当</span>真实金钱退场，情绪成为新的标价单位。买家先填写 MBTI 与情绪问卷，系统把松弛、焦虑、痛苦、勇气、信任折算成情绪货币，再生成只属于你的动态 K 线。</p>
+          </div>
+          <div class="route" aria-label="体验路径">
+            <div class="route-step">
+              <div class="step-head"><b>1</b><span class="mini-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <strong>买入情绪合约</strong><span>选择看涨松弛，或看跌焦虑。</span>
+            </div>
+            <div class="route-step">
+              <div class="step-head"><b>2</b><span class="mini-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+              <strong>结算换物筹码</strong><span>模拟收益变成撮合优先级。</span>
+            </div>
+            <div class="route-step">
+              <div class="step-head"><b>3</b><span class="mini-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7 6 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <strong>发起以物易物</strong><span>用闲置物、服务或情绪点交换。</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="terminal" aria-label="情绪交易终端">
+          <div class="terminal-head">
+            <div>
+              <span class="eyebrow">MOOD-37 / 今夜松弛指数</span>
+              <h2>情绪 K 线与期权盘</h2>
+            </div>
+            <div class="quote">
+              <span class="tiny" id="tickerStatus">实时行情</span>
+              <strong id="spot">37.8</strong>
+              <button class="ticker-toggle" type="button" id="tickerToggle">暂停行情</button>
+            </div>
+          </div>
+          <div class="terminal-grid">
+            <div class="chart-wrap">
+              <div class="chart" id="chart" aria-label="情绪指数K线图">
+                <div class="strike-line"><span>行权线 40</span></div>
+              </div>
+              <div class="market-stats" aria-label="盘口摘要">
+                <div class="stat"><span class="tiny">隐含波动</span><strong id="volatilityValue">62%</strong></div>
+                <div class="stat"><span class="tiny">主力情绪</span><strong id="moodTrend">松弛偏多</strong></div>
+                <div class="stat"><span class="tiny">换物深度</span><strong id="depthValue">126 单</strong></div>
+              </div>
+              <div class="book" aria-label="情绪盘口深度">
+                <div class="book-side">
+                  <span class="tiny">CALL 买盘 <b id="callBid">18.2</b></span>
+                  <div class="depth">
+                    <i style="--w:72%;--bar:#18a873"></i>
+                    <i style="--w:56%;--bar:#18a873"></i>
+                    <i style="--w:38%;--bar:#18a873"></i>
+                  </div>
+                </div>
+                <div class="book-side">
+                  <span class="tiny">PUT 卖盘 <b id="putAsk">14.6</b></span>
+                  <div class="depth">
+                    <i style="--w:64%;--bar:#cf4c63"></i>
+                    <i style="--w:49%;--bar:#cf4c63"></i>
+                    <i style="--w:31%;--bar:#cf4c63"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trade-board">
+              <article class="buyer-profile-card">
+                <span class="eyebrow">Buyer Onboarding</span>
+                <h3>生成我的情绪资产</h3>
+                <form class="mood-form" id="moodForm">
+                  <label for="mbtiSelect">MBTI 类型</label>
+                  <select id="mbtiSelect">
+                    <option>INFP</option><option>INFJ</option><option>INTJ</option><option>INTP</option>
+                    <option>ENFP</option><option>ENTP</option><option>ENFJ</option><option>ENTJ</option>
+                    <option>ISFP</option><option>ISFJ</option><option>ISTP</option><option>ISTJ</option>
+                    <option>ESFP</option><option>ESFJ</option><option>ESTP</option><option>ESTJ</option>
+                  </select>
+                  <div class="slider-grid">
+                    <label>松弛感 <input type="range" id="qRelax" min="1" max="5" value="3"></label>
+                    <label>焦虑感 <input type="range" id="qAnxiety" min="1" max="5" value="3"></label>
+                    <label>痛苦感 <input type="range" id="qPain" min="1" max="5" value="2"></label>
+                    <label>勇气值 <input type="range" id="qCourage" min="1" max="5" value="4"></label>
+                    <label>被理解 <input type="range" id="qTrust" min="1" max="5" value="3"></label>
+                  </div>
+                  <button class="primary" type="submit">计算情绪货币</button>
+                </form>
+                <div class="wallet-breakdown" id="currencyBreakdown"></div>
+              </article>
+              <article class="contract" style="--accent: var(--green)">
+                <span class="eyebrow">CALL 40 / 30秒到期</span>
+                <h3>松弛看涨</h3>
+                <div class="premium-row">
+                  <span class="premium" id="callPremium">18</span>
+                  <button class="buy-call" type="button" data-contract="call">买入看涨</button>
+                </div>
+              </article>
+              <article class="contract" style="--accent: var(--red)">
+                <span class="eyebrow">PUT 35 / 30秒到期</span>
+                <h3>焦虑看跌</h3>
+                <div class="premium-row">
+                  <span class="premium" id="putPremium">14</span>
+                  <button class="buy-put" type="button" data-contract="put">买入看跌</button>
+                </div>
+              </article>
+              <div class="notice">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 8v5M12 17h.01M10.3 4.9 2.8 18a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>模拟市场：不提供真实金融产品、投资建议或心理医疗服务；成交仅用于体验。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="section market-panel role-panel" data-role-panel="buyer" aria-label="买家端换物委托池">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Inner Market / Barter Orders</span>
+            <h2>换物委托池</h2>
+            <p>这里不标真钱价格，挂单可以写明想换的物品、服务或情绪状态，并用情绪溢价辅助撮合。你可以用闲置物、技能互助或情绪点发起交易。</p>
+          </div>
+          <span class="market-badge">匿名挂单 / 模拟成交</span>
+        </div>
+        <div class="market-toolbar" aria-label="市场筛选">
+          <div>
+            <label for="marketFilter">按想换内容筛选</label>
+            <select id="marketFilter">
+              <option value="all">全部内容</option>
+              <option value="normal">正常换物</option>
+              <option value="absurd">抽象换物</option>
+              <option value="wish">许愿换物</option>
+              <option value="松弛感">松弛感</option>
+              <option value="被理解">被理解</option>
+              <option value="一点勇气">一点勇气</option>
+              <option value="安静夜晚">安静夜晚</option>
+            </select>
+          </div>
+          <div class="market-search">
+            <label for="marketSearch">搜索闲置物</label>
+            <input id="marketSearch" placeholder="键盘、旧书、露营灯">
+          </div>
+          <button class="secondary" type="button" id="clearMarketFilter">清空筛选</button>
+        </div>
+        <div class="swap-market" id="swapMarket" aria-live="polite"></div>
+      </section>
+
+      <section class="section market-panel role-panel order-center" data-role-panel="buyer" aria-label="买家订单中心">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Order Center / Negotiation</span>
+            <h2>我的交易中心</h2>
+            <p>合约买入、商品购买、以物易物都会进入同一条订单状态线。你可以推进交付、完成交易或申请平台介入。</p>
+          </div>
+          <span class="market-badge" id="orderBadge">0 笔进行中</span>
+        </div>
+        <div class="order-toolbar" aria-label="订单筛选">
+          <div>
+            <label for="orderFilter">按交易类型筛选</label>
+            <select id="orderFilter">
+              <option value="all">全部交易</option>
+              <option value="swap">以物易物</option>
+              <option value="buy">情绪点购买</option>
+              <option value="contract">合约交易</option>
+            </select>
+          </div>
+          <div>
+            <label for="orderSearch">搜索交易</label>
+            <input id="orderSearch" placeholder="物品、对方、状态">
+          </div>
+          <button class="secondary" type="button" id="exportTrades">导出交易</button>
+        </div>
+        <div class="order-layout">
+          <div class="order-list" id="orderList"></div>
+          <aside class="trade-drawer" id="tradeDrawer" aria-label="交易详情"></aside>
+        </div>
+      </section>
+
+      <section class="section market-panel role-panel community-panel" data-role-panel="buyer" aria-label="社区动态">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Community / Xianyu-style Feed</span>
+            <h2>黑市社区</h2>
+            <p>像闲鱼一样先发帖、聊天、试探需求；求换帖可以直接转成交易意向，晒单会反哺市场信任。</p>
+          </div>
+          <span class="market-badge">求换 / 晒单 / 避坑</span>
+        </div>
+        <div class="community-layout">
+          <form class="post-form" id="postForm">
+            <label for="postType">帖子类型</label>
+            <select id="postType">
+              <option>求换</option>
+              <option>抽象换物</option>
+              <option>许愿换物</option>
+              <option>围观帖</option>
+              <option>晒单</option>
+              <option>避坑</option>
+              <option>行情讨论</option>
+            </select>
+            <label for="postListing">关联挂单</label>
+            <select id="postListing"></select>
+            <label for="postText">社区内容</label>
+            <textarea id="postText" maxlength="90">想用一本诗集换一个安静夜晚，有人愿意聊聊吗？</textarea>
+            <button class="primary" type="submit">发布社区帖</button>
+          </form>
+          <aside class="meme-ranking" aria-label="黑市热梗榜">
+            <span class="eyebrow">Meme Board</span>
+            <h3>黑市热梗榜</h3>
+            <ul class="queue compact-queue" id="memeRanking"></ul>
+          </aside>
+          <div class="post-list" id="postList"></div>
+        </div>
+      </section>
+
+      <section class="seller-intro role-panel" data-role-panel="seller" aria-label="卖家端入口">
+        <div>
+          <span class="eyebrow">Seller Studio / Barter Listing</span>
+          <h2>卖家端：把闲置物挂进情绪盘口</h2>
+          <p>卖家不标现金价格，只配置想换的物品、服务或情绪状态，并设置情绪溢价作为撮合参考；平台审核后进入买家的换物委托池。</p>
+        </div>
+      </section>
+
+      <section class="content-grid role-panel" data-role-panel="seller">
+        <div class="concepts" aria-label="核心概念">
+          <article class="concept-card">
+            <div class="glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>情绪合约</h3>
+            <p>把抽象情绪变成可观察的指数，使用看涨、看跌模拟期权制造即时反馈。</p>
+          </article>
+          <article class="concept-card">
+            <div class="glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7 6 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>以物易物</h3>
+            <p>交易链路不接入支付，用户用闲置物和情绪筹码发出交换意向。</p>
+          </article>
+          <article class="concept-card">
+            <div class="glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-2.8 7.4-7 9-4.2-1.6-7-4.6-7-9V7l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>合规边界</h3>
+            <p>禁售词拦截高风险内容，所有结算为模拟值，不产生真实交付义务。</p>
+          </article>
+          <article class="concept-card seller-workbench-card">
+            <span class="eyebrow">My Listings</span>
+            <h3>我的挂单</h3>
+            <ul class="queue compact-queue" id="sellerListings"></ul>
+          </article>
+          <article class="concept-card seller-workbench-card wide-card">
+            <span class="eyebrow">Incoming Offers</span>
+            <h3>收到的交易意向</h3>
+            <ul class="queue compact-queue" id="sellerOffers"></ul>
+          </article>
+        </div>
+
+        <aside class="side-card" aria-label="发布换物">
+          <span class="eyebrow">List an Item</span>
+          <h2>挂出物品，标记想换的情绪</h2>
+          <form class="form" id="listingForm">
+            <div>
+              <label for="itemName">我有</label>
+              <input id="itemName" maxlength="16" value="降噪耳机" required>
+              <div class="helper" id="nameHelp">禁售词会拦截；情绪标签仅作趣味撮合。</div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="want">想换物品/服务/情绪</label>
+                <input id="want" maxlength="22" value="旧书 / 松弛感" required>
+              </div>
+              <div>
+                <label for="ask">撮合参考溢价</label>
+                <input id="ask" type="number" min="8" max="80" value="26" required>
+              </div>
+            </div>
+            <div>
+              <label for="detail">物品说明</label>
+              <textarea id="detail" maxlength="52">轻微使用痕迹，想换一本书或一次技能互助。</textarea>
+            </div>
+            <button class="primary" type="submit">挂单并等待情绪撮合</button>
+          </form>
+
+          <div style="height:18px"></div>
+          <span class="eyebrow">Live Tape</span>
+          <ul class="feed" id="feed"></ul>
+        </aside>
+      </section>
+
+      <section class="admin-panel role-panel" data-role-panel="platform" aria-label="平台后台管理">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Platform Console / Roles & Governance</span>
+            <h2>平台后台管理台</h2>
+            <p>平台方可以按买家、卖家、平台方三个身份查看市场状态，处理挂单审核、风控拦截和模拟运营数据。</p>
+          </div>
+          <span class="market-badge">角色分层 / 审核 / 风控</span>
+        </div>
+        <div class="admin-grid">
+          <div class="role-tabs" aria-label="用户角色划分">
+            <article class="role-card active" data-role="all" tabindex="0" role="button" aria-label="查看全部角色">
+              <div class="glyph" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div><strong>全部角色</strong><p>汇总买家、卖家、平台方全量市场。</p></div>
+              <span class="role-count" id="allRoleCount">177</span>
+            </article>
+            <article class="role-card" data-role="buyer" tabindex="0" role="button" aria-label="查看买家">
+              <div class="glyph" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div><strong>买家</strong><p>买入情绪合约，使用筹码发起换物。</p></div>
+              <span class="role-count" id="buyerCount">128</span>
+            </article>
+            <article class="role-card" data-role="seller" tabindex="0" role="button" aria-label="查看卖家">
+              <div class="glyph" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16l-1 13H5L4 7ZM8 7a4 4 0 0 1 8 0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+              <div><strong>卖家</strong><p>发布闲置物，设置想换的物品、服务或情绪状态。</p></div>
+              <span class="role-count" id="sellerCount">46</span>
+            </article>
+            <article class="role-card" data-role="platform" tabindex="0" role="button" aria-label="查看平台方">
+              <div class="glyph" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-2.8 7.4-7 9-4.2-1.6-7-4.6-7-9V7l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div><strong>平台方</strong><p>审核挂单、处理风控、维护合规模拟市场。</p></div>
+              <span class="role-count" id="adminCount">3</span>
+            </article>
+          </div>
+          <div class="admin-workbench">
+            <article class="admin-card admin-summary">
+              <span class="eyebrow">Role View</span>
+              <h3 id="roleViewTitle">全部角色视图</h3>
+              <div class="metric-grid" id="platformMetrics"></div>
+              <div class="admin-actions">
+                <button type="button" id="exportState">导出快照</button>
+                <button type="button" id="resetDemo">重置演示</button>
+              </div>
+            </article>
+            <article class="admin-card">
+              <span class="eyebrow">Order Review</span>
+              <h3>挂单审核</h3>
+              <ul class="queue" id="reviewQueue"></ul>
+            </article>
+            <article class="admin-card">
+              <span class="eyebrow">Risk Queue</span>
+              <h3>风控队列</h3>
+              <ul class="queue" id="riskQueue"></ul>
+            </article>
+            <article class="admin-card">
+              <span class="eyebrow">Meme Governance</span>
+              <h3>抽象换物队列</h3>
+              <ul class="queue" id="memeQueue"></ul>
+            </article>
+            <article class="admin-card">
+              <span class="eyebrow">Operations</span>
+              <h3>平台运营</h3>
+              <ul class="queue" id="opsQueue"></ul>
+            </article>
+            <article class="admin-card">
+              <span class="eyebrow">Disputes</span>
+              <h3>交易仲裁</h3>
+              <ul class="queue" id="disputeQueue"></ul>
+            </article>
+            <article class="admin-card">
+              <span class="eyebrow">Community Reports</span>
+              <h3>社区举报</h3>
+              <ul class="queue" id="reportQueue"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel evaluation-panel role-panel" data-role-panel="platform" aria-label="方案评估">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Evaluation / Product Completeness</span>
+            <h2>方案评估实现</h2>
+            <p>围绕“能买、能卖、能管、合规可解释”四个维度补齐完整体验，用静态前端模拟核心业务闭环。</p>
+          </div>
+          <span class="market-badge">可演示 / 可评审 / 可扩展</span>
+        </div>
+        <div class="evaluation-grid">
+          <article class="concept-card"><div class="glyph">买</div><h3>买家主流程</h3><p>登录后买入情绪期权，结算换物筹码，再用物品、服务或情绪点向委托池发起交易。</p></article>
+          <article class="concept-card"><div class="glyph">卖</div><h3>卖家主流程</h3><p>发布闲置物、设置想换内容和撮合参考溢价，挂单进入平台审核队列。</p></article>
+          <article class="concept-card"><div class="glyph">管</div><h3>平台治理</h3><p>平台方管理用户角色、审核挂单、处理风控，并查看运营指标。</p></article>
+          <article class="concept-card"><div class="glyph">法</div><h3>合规边界</h3><p>禁售词拦截、模拟结算声明、无真实支付和无真实金融服务。</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="swapModal" role="dialog" aria-modal="true" aria-labelledby="swapTitle">
+    <div class="modal">
+      <h2 id="swapTitle">发起换物</h2>
+      <p id="swapCopy">用你的情绪合约收益和闲置物，向对方发出交换意向。</p>
+      <div class="deal-box">
+        <div>
+          <span class="tiny">撮合参考溢价</span>
+          <strong id="swapPrice">0</strong>
+        </div>
+        <span class="tiny" id="swapMood">松弛感</span>
+      </div>
+      <div class="swap-intent-form">
+        <label for="swapOffer">我愿意提供</label>
+        <input id="swapOffer" maxlength="32" value="一本旧书或一次技能互助">
+        <label for="swapIntent">交易模式</label>
+        <select id="swapIntent">
+          <option value="serious">认真交换：进入订单交付流</option>
+          <option value="meme">玩梗许愿：进入社区围观</option>
+        </select>
+        <label for="swapDelivery">交付方式</label>
+        <select id="swapDelivery">
+          <option>同城自提</option>
+          <option>邮寄互换</option>
+          <option>线上技能互助</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary" type="button" id="cancelSwap">取消</button>
+        <button class="primary" type="button" id="confirmSwap">确认换物</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <h2 id="authTitle">登录黑市会员证</h2>
+      <p id="authCopy">这是本地模拟身份，不会上传账号信息。登录后会获得一个匿名摊位代号。</p>
+      <div class="auth-tabs" role="tablist" aria-label="登录注册">
+        <button class="auth-tab active" type="button" id="loginTab">登录</button>
+        <button class="auth-tab" type="button" id="registerTab">注册</button>
+      </div>
+      <form class="auth-form" id="authForm">
+        <div>
+          <label for="authAlias">代号</label>
+          <input id="authAlias" maxlength="12" value="夜航人" required>
+        </div>
+        <div>
+          <label for="authMood">入场情绪</label>
+          <select id="authMood">
+            <option>松弛感</option>
+            <option>一点勇气</option>
+            <option>被理解</option>
+            <option>安静夜晚</option>
+          </select>
+        </div>
+        <div>
+          <label for="authRole">身份角色</label>
+          <select id="authRole">
+            <option value="buyer">买家</option>
+            <option value="seller">卖家</option>
+            <option value="platform">平台方</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary" type="button" id="cancelAuth">取消</button>
+          <button class="primary" type="submit" id="confirmAuth">确认登录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./src/env.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
